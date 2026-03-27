@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Selected Work | Cloudcentria</title>
+  <meta name="description" content="Identity architecture and access governance work across federal agencies, Fortune 50 enterprises, and regulated industries."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy:   #0D2B3E; --navy2:  #163D57; --blue:   #1A5C8A; --blue2:  #2077B2;
+      --accent: #2AA5C0; --ink:    #1A1A1A; --body:   #444444; --muted:  #777777;
+      --rule:   #DEDEDE; --bg:     #F5F7FA; --white:  #FFFFFF;
+      --serif:  'Merriweather', Georgia, serif; --sans: 'Source Sans 3', system-ui, sans-serif;
+      --max: 1200px; --pad: clamp(1.25rem, 5vw, 4rem);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); color: var(--ink); background: var(--white); -webkit-font-smoothing: antialiased; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+
+    /* NAV */
+    nav { background: var(--navy); position: sticky; top: 0; z-index: 200; }
+    .nav-inner { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); height: 68px; display: flex; align-items: center; justify-content: space-between; }
+    .wordmark { font-family: var(--sans); font-size: 1.1rem; font-weight: 700; color: #fff; letter-spacing: 0.01em; }
+    .wordmark span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 0.875rem; font-weight: 400; color: rgba(255,255,255,0.72); transition: color 0.15s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta { font-size: 0.875rem; font-weight: 600; color: #fff; background: var(--blue2); padding: 0.5rem 1.25rem; transition: background 0.15s; }
+    .nav-cta:hover { background: var(--accent); }
+
+    /* PAGE HERO */
+    .page-hero { background: var(--navy); padding: clamp(3.5rem, 8vw, 6rem) var(--pad) clamp(3rem, 6vw, 5rem); }
+    .page-hero-inner { max-width: var(--max); margin: 0 auto; }
+    .page-eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.25rem; }
+    .page-hero h1 { font-family: var(--serif); font-size: clamp(1.75rem, 4vw, 2.6rem); font-weight: 700; color: #fff; line-height: 1.25; margin-bottom: 1rem; }
+    .page-hero-sub { font-size: 1rem; color: rgba(255,255,255,0.72); line-height: 1.7; max-width: 620px; }
+
+    /* INTRO BAND */
+    .intro { background: var(--bg); padding: clamp(2.5rem, 5vw, 4rem) var(--pad); border-bottom: 1px solid var(--rule); }
+    .intro-inner { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: 1fr 1.5fr; gap: 3rem; align-items: start; }
+    .intro h2 { font-family: var(--serif); font-size: clamp(1.2rem, 2.2vw, 1.5rem); color: var(--navy); line-height: 1.35; }
+    .intro-body p { color: var(--body); font-size: 1rem; line-height: 1.7; }
+
+    /* CASE GRID */
+    .cases-section { padding: clamp(3rem, 6vw, 5rem) var(--pad); }
+    .cases-inner { max-width: var(--max); margin: 0 auto; }
+    .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .case-card {
+      border: 1.5px solid var(--rule); padding: 2rem 1.75rem 1.75rem;
+      display: flex; flex-direction: column;
+      opacity: 0; transform: translateY(18px);
+      transition: opacity 0.45s ease, transform 0.45s ease, border-color 0.2s;
+    }
+    .case-card.on { opacity: 1; transform: none; }
+    .case-card:hover { border-color: var(--accent); }
+    .card-tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.9rem; }
+    .case-card h3 { font-family: var(--serif); font-size: 1.1rem; color: var(--navy); margin-bottom: 0.75rem; line-height: 1.3; }
+    .case-card p { font-size: 0.9375rem; color: var(--body); line-height: 1.65; flex: 1; }
+    .card-foot { border-top: 1px solid var(--rule); padding-top: 0.9rem; margin-top: 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+    .card-meta { font-size: 0.78rem; color: var(--muted); }
+    .card-link { font-size: 0.875rem; font-weight: 600; color: var(--blue2); transition: color 0.15s; }
+    .card-link:hover { color: var(--accent); }
+
+    /* CTA STRIP */
+    .cta-strip { background: var(--navy2); padding: clamp(2.5rem, 5vw, 4rem) var(--pad); }
+    .cta-strip-inner { max-width: var(--max); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .cta-strip h2 { font-family: var(--serif); font-size: clamp(1.25rem, 2.5vw, 1.65rem); color: #fff; margin-bottom: 0.4rem; }
+    .cta-strip p { color: rgba(255,255,255,0.72); font-size: 0.9375rem; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--accent); color: #fff; font-weight: 600; font-size: 0.9375rem; padding: 0.75rem 1.75rem; transition: background 0.15s; }
+    .btn-primary:hover { background: #1d8fa8; }
+
+    /* FOOTER */
+    footer { background: var(--navy); padding: 1.75rem var(--pad); }
+    .footer-inner { max-width: var(--max); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-copy { font-size: 0.8125rem; color: rgba(255,255,255,0.45); }
+    .footer-nav { list-style: none; display: flex; gap: 1.5rem; }
+    .footer-nav a { font-size: 0.8125rem; color: rgba(255,255,255,0.45); transition: color 0.15s; }
+    .footer-nav a:hover { color: rgba(255,255,255,0.8); }
+
+    @media (max-width: 900px) {
+      .cases-grid { grid-template-columns: 1fr 1fr; }
+      .intro-inner { grid-template-columns: 1fr; gap: 1.25rem; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 580px) {
+      .cases-grid { grid-template-columns: 1fr; }
+      .cta-strip-inner { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html"><div class="wordmark">Cloudcentria<span>.</span></div></a>
+    <ul class="nav-links">
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#process">Our Approach</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <a href="index.html#contact" class="nav-cta">Schedule a Call</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-eyebrow">Selected Work</div>
+    <h1>Identity Programs Built and Documented in Production</h1>
+    <p class="page-hero-sub">Work spanning federal agencies, Fortune 50 enterprises, and regulated industries. Each engagement describes the environment as it was, the work that was done, and what changed.</p>
+  </div>
+</div>
+
+<div class="intro">
+  <div class="intro-inner">
+    <div>
+      <h2>These are working environments, not controlled conditions.</h2>
+    </div>
+    <div class="intro-body">
+      <p>Hybrid infrastructure, inherited access debt, inconsistent enforcement, and compliance deadlines that do not move. The problems described here are common. The depth of the work is what varies.</p>
+    </div>
+  </div>
+</div>
+
+<div class="cases-section">
+  <div class="cases-inner">
+    <div class="cases-grid">
+
+      <a href="cs_pam.html" class="case-card reveal">
+        <div class="card-tag">01 &nbsp;·&nbsp; Privileged Access Management</div>
+        <h3>Privileged Access Without Privilege Sprawl</h3>
+        <p>PAM program design and implementation at a Fortune 50 retail enterprise. 32,000+ users across U.S. and U.K. operations. Standing admin access retired through architecture, not mandate.</p>
+        <div class="card-foot">
+          <span class="card-meta">Fortune 50 Retail &nbsp;·&nbsp; HIPAA · NIST 800-53</span>
+          <span class="card-link">Read &#8594;</span>
+        </div>
+      </a>
+
+      <a href="cs_zerotrust.html" class="case-card reveal">
+        <div class="card-tag">02 &nbsp;·&nbsp; Zero Trust Architecture</div>
+        <h3>Zero Trust Is an Architecture, Not a Product</h3>
+        <p>Framework design across Azure, GCP, and M365 at a major media enterprise. A stated Zero Trust posture that did not match the actual environment. 70%+ reduction in standing privileges.</p>
+        <div class="card-foot">
+          <span class="card-meta">Media &amp; Entertainment &nbsp;·&nbsp; NIST 800-207</span>
+          <span class="card-link">Read &#8594;</span>
+        </div>
+      </a>
+
+      <a href="cs_ciam.html" class="case-card reveal">
+        <div class="card-tag">03 &nbsp;·&nbsp; CIAM Architecture</div>
+        <h3>Identity at the Edge of Customer Trust</h3>
+        <p>Customer identity platform design across a global legal information provider and a federal IP authority. Authentication failures in these environments are audit findings, not inconveniences.</p>
+        <div class="card-foot">
+          <span class="card-meta">Legal / Federal Gov &nbsp;·&nbsp; FedRAMP · NIST 800-53</span>
+          <span class="card-link">Read &#8594;</span>
+        </div>
+      </a>
+
+      <a href="cs_pki.html" class="case-card reveal">
+        <div class="card-tag">04 &nbsp;·&nbsp; PKI &amp; Certificate Lifecycle</div>
+        <h3>When the Certificate Breaks, Everything Breaks</h3>
+        <p>Certificate expiration events are always predictable and almost always treated as emergencies. Turning that dynamic around across enterprise and federal environments through lifecycle automation and governance design.</p>
+        <div class="card-foot">
+          <span class="card-meta">Media &amp; Federal Gov &nbsp;·&nbsp; NIST 800-53</span>
+          <span class="card-link">Read &#8594;</span>
+        </div>
+      </a>
+
+      <a href="cs_observability.html" class="case-card reveal">
+        <div class="card-tag">05 &nbsp;·&nbsp; Security Observability</div>
+        <h3>Making the Environment Tell the Truth</h3>
+        <p>Security observability via Splunk and infrastructure governance via Terraform across AWS, Azure, and GCP. Federal and enterprise environments where signal-to-noise ratio was the real risk.</p>
+        <div class="card-foot">
+          <span class="card-meta">Federal + Enterprise &nbsp;·&nbsp; NIST 800-53 · FISMA</span>
+          <span class="card-link">Read &#8594;</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</div>
+
+<div class="cta-strip">
+  <div class="cta-strip-inner">
+    <div>
+      <h2>Start with a conversation.</h2>
+      <p>30 minutes. We determine whether there is a fit and follow up with a scoped proposal within 48 hours.</p>
+    </div>
+    <a href="index.html#contact" class="btn-primary">Schedule a Consultation
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1.5 6H10.5M6 1.5L10.5 6L6 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">&copy; 2026 Cloudcentria Security LLC &nbsp;&middot;&nbsp; Richmond, Virginia</span>
+    <ul class="footer-nav">
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#process">Our Approach</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('on'); io.unobserve(en.target); } });
+  }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.case-card').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 3) * 0.08}s`;
+    io.observe(el);
+  });
+</script>
+</body>
+</html>

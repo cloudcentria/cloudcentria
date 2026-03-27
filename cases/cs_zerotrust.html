@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zero Trust Architecture | Cloudcentria</title>
+  <meta name="description" content="Zero Trust framework design and implementation across Azure, GCP, and M365 at a major media enterprise. 32,000+ users, 70%+ reduction in standing privileges."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy:   #0D2B3E;
+      --navy2:  #163D57;
+      --blue:   #1A5C8A;
+      --blue2:  #2077B2;
+      --accent: #2AA5C0;
+      --ink:    #1A1A1A;
+      --body:   #444444;
+      --muted:  #777777;
+      --rule:   #DEDEDE;
+      --bg:     #F5F7FA;
+      --white:  #FFFFFF;
+      --serif:  'Merriweather', Georgia, serif;
+      --sans:   'Source Sans 3', system-ui, sans-serif;
+      --max:    860px;
+      --pad:    clamp(1.25rem, 5vw, 4rem);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); color: var(--ink); background: var(--white); -webkit-font-smoothing: antialiased; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    nav { background: var(--navy); position: sticky; top: 0; z-index: 200; }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 var(--pad); height: 68px; display: flex; align-items: center; justify-content: space-between; }
+    .wordmark { font-family: var(--sans); font-size: 1.1rem; font-weight: 700; color: #fff; letter-spacing: 0.01em; }
+    .wordmark span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 0.875rem; font-weight: 400; color: rgba(255,255,255,0.72); transition: color 0.15s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-back { font-size: 0.875rem; font-weight: 600; color: #fff; background: var(--blue2); padding: 0.5rem 1.25rem; transition: background 0.15s; }
+    .nav-back:hover { background: var(--accent); }
+    .cs-hero { background: var(--navy); padding: clamp(3.5rem, 8vw, 6rem) var(--pad) clamp(3rem, 6vw, 5rem); }
+    .cs-hero-inner { max-width: var(--max); margin: 0 auto; }
+    .cs-eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.25rem; }
+    .cs-hero h1 { font-family: var(--serif); font-size: clamp(1.75rem, 4vw, 2.6rem); font-weight: 700; color: #fff; line-height: 1.25; margin-bottom: 1rem; }
+    .cs-hero-sub { font-size: 1rem; color: rgba(255,255,255,0.72); line-height: 1.7; margin-bottom: 2.5rem; max-width: 680px; }
+    .meta-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.12); }
+    .meta-item { background: rgba(255,255,255,0.04); padding: 1rem 1.25rem; }
+    .meta-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.3rem; display: block; }
+    .meta-value { font-size: 0.9rem; font-weight: 600; color: #fff; }
+    .cs-body { max-width: var(--max); margin: 0 auto; padding: clamp(3rem, 6vw, 5rem) var(--pad); display: flex; flex-direction: column; gap: 3.5rem; }
+    .section-block {}
+    .section-eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.6rem; }
+    .section-eyebrow::before { content: ''; display: block; width: 24px; height: 1.5px; background: var(--accent); flex-shrink: 0; }
+    .section-block h2 { font-family: var(--serif); font-size: clamp(1.3rem, 2.5vw, 1.65rem); color: var(--navy); line-height: 1.3; margin-bottom: 1rem; }
+    .section-block p { font-size: 0.9625rem; color: var(--body); line-height: 1.8; margin-bottom: 0.9rem; }
+    .section-block p:last-child { margin-bottom: 0; }
+    .outcome-box { background: var(--bg); border-left: 3px solid var(--accent); padding: 1.4rem 1.75rem; margin-top: 1rem; }
+    .outcome-box p { color: var(--body); }
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1.5px solid var(--rule); margin-top: 2rem; }
+    .stat-box { background: var(--white); padding: 1.5rem 1.25rem; }
+    .stat-num { font-family: var(--serif); font-size: 2rem; color: var(--navy); display: block; line-height: 1; margin-bottom: 0.4rem; }
+    .stat-desc { font-size: 0.8125rem; color: var(--muted); line-height: 1.5; }
+    .tools-wrap { border-top: 1px solid var(--rule); padding-top: 2rem; }
+    .tools-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
+    .tools-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tool-tag { font-size: 0.8rem; font-weight: 600; color: var(--blue2); background: var(--bg); border: 1.5px solid var(--rule); padding: 0.3rem 0.85rem; }
+    .cta-strip { background: var(--navy2); padding: clamp(2.5rem, 5vw, 4rem) var(--pad); }
+    .cta-strip-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .cta-strip h2 { font-family: var(--serif); font-size: clamp(1.2rem, 2.2vw, 1.5rem); color: #fff; margin-bottom: 0.35rem; }
+    .cta-strip p { color: rgba(255,255,255,0.65); font-size: 0.9375rem; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--accent); color: #fff; font-weight: 600; font-size: 0.9375rem; padding: 0.75rem 1.75rem; transition: background 0.15s; }
+    .btn-primary:hover { background: #1d8fa8; }
+    .page-nav { border-top: 1px solid var(--rule); padding: clamp(2rem, 4vw, 3rem) var(--pad); }
+    .page-nav-inner { max-width: var(--max); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .page-nav a { font-size: 0.875rem; font-weight: 600; color: var(--blue2); }
+    .page-nav a:hover { color: var(--accent); }
+    footer { background: var(--navy); padding: 1.75rem var(--pad); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-copy { font-size: 0.8125rem; color: rgba(255,255,255,0.45); }
+    .footer-nav { list-style: none; display: flex; gap: 1.5rem; }
+    .footer-nav a { font-size: 0.8125rem; color: rgba(255,255,255,0.45); transition: color 0.15s; }
+    .footer-nav a:hover { color: rgba(255,255,255,0.8); }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.45s ease, transform 0.45s ease; }
+    .reveal.on { opacity: 1; transform: none; }
+    @media (max-width: 700px) { .meta-strip { grid-template-columns: 1fr 1fr; } .nav-links { display: none; } .stat-row { grid-template-columns: 1fr; } }
+    @media (max-width: 420px) { .meta-strip { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html"><div class="wordmark">Cloudcentria<span>.</span></div></a>
+    <ul class="nav-links">
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#process">Our Approach</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <a href="work.html" class="nav-back">All Case Studies</a>
+  </div>
+</nav>
+
+<div class="cs-hero">
+  <div class="cs-hero-inner">
+    <div class="cs-eyebrow">Case Study &nbsp;·&nbsp; Zero Trust Architecture</div>
+    <h1>Zero Trust Is an Architecture, Not a Product</h1>
+    <p class="cs-hero-sub">Framework design and implementation across Azure, GCP, and M365 at a major media enterprise. 32,000+ users. A stated Zero Trust posture that did not match the actual environment.</p>
+    <div class="meta-strip">
+      <div class="meta-item"><span class="meta-label">Industry</span><span class="meta-value">Media &amp; Entertainment</span></div>
+      <div class="meta-item"><span class="meta-label">Users in Scope</span><span class="meta-value">32,000+</span></div>
+      <div class="meta-item"><span class="meta-label">Environments</span><span class="meta-value">Azure · GCP · M365</span></div>
+      <div class="meta-item"><span class="meta-label">Framework</span><span class="meta-value">NIST 800-207</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="cs-body">
+
+  <div class="section-block reveal">
+    <div class="section-eyebrow">The Situation</div>
+    <h2>A stated Zero Trust posture that did not match the actual environment.</h2>
+    <p>Most organizations buy a Zero Trust product and call it a program. What they have done is add a layer to a perimeter model that was never dismantled. The network still implicitly trusts everything inside it. Access is still granted based on group membership rather than behavioral context.</p>
+    <p>At this engagement, the gap was significant. Conditional access policies existed but were inconsistently enforced. PIM was enabled but standing admin assignments persisted alongside it. The hybrid identity environment spanning Azure, GCP, and M365 had sync inconsistencies that created identity ambiguity: the same user appearing with different attributes depending on which system was queried. Zero Trust logic built on unreliable identity data enforces the wrong policies.</p>
+  </div>
+
+  <div class="section-block reveal">
+    <div class="section-eyebrow">The Work</div>
+    <h2>Identity as the control boundary. Behavior as the signal.</h2>
+    <p>The framework was designed around NIST 800-207, starting with identity as the new perimeter. In a hybrid multi-cloud environment, network boundaries are effectively meaningless. If the identity making a request cannot be trusted in the context it is operating in, no amount of network segmentation compensates.</p>
+    <p>Conditional access was rebuilt around behavioral signals rather than location or group membership: impossible travel detection, MFA fatigue pattern recognition, token anomaly alerts. These were tuned in Entra Identity Protection and integrated with the SIEM for automated enforcement. An alert that requires a human to act before access is blocked is not Zero Trust, it is a notification.</p>
+    <p>PIM was restructured to replace standing assignments with time-bound activations. BeyondTrust Password Safe handled service account governance, ensuring even automated processes operated under scoped, rotated credentials. Directory schema was normalized across Entra ID, Active Directory, and ActiveIDM to eliminate the attribute conflicts that had been producing incorrect access decisions at the source.</p>
+    <div class="stat-row">
+      <div class="stat-box"><span class="stat-num">70%+</span><span class="stat-desc">Reduction in standing privileged access</span></div>
+      <div class="stat-box"><span class="stat-num">3</span><span class="stat-desc">Cloud environments unified under one identity framework</span></div>
+      <div class="stat-box"><span class="stat-num">0</span><span class="stat-desc">Analyst handoff required for initial threat response</span></div>
+    </div>
+  </div>
+
+  <div class="section-block reveal">
+    <div class="section-eyebrow">The Outcome</div>
+    <h2>The environment shifted from implicit trust to continuous verification.</h2>
+    <div class="outcome-box">
+      <p>Standing privileges reduced by over 70%. Conditional access moved from policy on paper to policy in enforcement, with automated playbooks responding to risk signals rather than queuing tickets. The security posture the organization described in documentation now matched what the environment actually did.</p>
+    </div>
+  </div>
+
+  <div class="tools-wrap reveal">
+    <div class="tools-label">Tools &amp; Frameworks</div>
+    <div class="tools-grid">
+      <span class="tool-tag">Microsoft Entra ID</span>
+      <span class="tool-tag">Entra Identity Protection</span>
+      <span class="tool-tag">Privileged Identity Management</span>
+      <span class="tool-tag">BeyondTrust Password Safe</span>
+      <span class="tool-tag">Azure Sentinel</span>
+      <span class="tool-tag">GCP IAM</span>
+      <span class="tool-tag">ActiveIDM</span>
+      <span class="tool-tag">Entra ID Connect</span>
+      <span class="tool-tag">Conditional Access</span>
+      <span class="tool-tag">NIST 800-207</span>
+      <span class="tool-tag">PowerShell</span>
+      <span class="tool-tag">Python</span>
+    </div>
+  </div>
+
+</div>
+
+<div class="cta-strip">
+  <div class="cta-strip-inner">
+    <div>
+      <h2>Working through a Zero Trust buildout?</h2>
+      <p>Start with a 30-minute call. No commitment required.</p>
+    </div>
+    <a href="index.html#contact" class="btn-primary">Discuss Your Environment
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1.5 6H10.5M6 1.5L10.5 6L6 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </a>
+  </div>
+</div>
+
+<div class="page-nav">
+  <div class="page-nav-inner">
+    <a href="work.html">&#8592; All Case Studies</a>
+    <a href="cs_ciam.html">Next: CIAM &amp; Federation &#8594;</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">&copy; 2026 Cloudcentria Security LLC &nbsp;&middot;&nbsp; Richmond, Virginia</span>
+    <ul class="footer-nav">
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#process">Our Approach</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('on'); io.unobserve(en.target); } });
+  }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 3) * 0.08}s`;
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
